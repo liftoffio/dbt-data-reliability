@@ -10,7 +10,7 @@
     {% set create_query = elementary.edr_get_create_table_as_sql(
         temporary, relation, sql_query
     ) %}
-    {% do elementary.run_query(create_query) %}
+    {% do elementary.run_no_result_query(create_query) %}
 
     {% if should_commit %} {% do adapter.commit() %} {% endif %}
 {% endmacro %}

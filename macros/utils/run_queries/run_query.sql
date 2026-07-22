@@ -11,6 +11,16 @@
     {% do return(query_result) %}
 {% endmacro %}
 
+{# For statements that return no result set (CREATE / INSERT / DELETE / MERGE / DROP).
+   These must not go through run_query: it fetches the result, and on adapters where
+   the cursor has no result-set description (e.g. dbt-spark over thrift) the fetch
+   fails with "'NoneType' object is not iterable". #}
+{% macro run_no_result_query(query) %}
+    {% do adapter.execute(
+        elementary.format_query_with_metadata(query), auto_begin=False, fetch=False
+    ) %}
+{% endmacro %}
+
 {% macro format_query_with_metadata(query) %}
     {% do return(
         adapter.dispatch("format_query_with_metadata", "elementary")(query)

@@ -157,7 +157,7 @@
                             dimensions,
                         )
                     ) %}
-                    {%- do elementary.run_query(
+                    {%- do elementary.run_no_result_query(
                         elementary.insert_as_select(
                             temp_table_relation, column_monitoring_query
                         )
